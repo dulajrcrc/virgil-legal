@@ -24,7 +24,7 @@
   <p>Virgil has no user accounts. There is no sign-up, and we never ask for your name or email address. We handle only the following:</p>
   <ul>
     <li><strong>Polymarket wallet address</strong> — the public address you choose to enter. It is stored on your device, and sent to our servers so we can look up your public on-chain activity and apply the daily limits on AI features.</li>
-    <li><strong>Kalshi API credentials</strong> — the key ID and RSA private key Kalshi issues to you. These are stored only on your device and are never sent to our servers. Your device signs each request itself and talks to Kalshi directly.</li>
+    <li><strong>Kalshi API credentials</strong> — the key ID and RSA private key Kalshi issues to you. These are stored only on your device and are never sent to our servers. Your device signs each request itself and talks to Kalshi directly. Records of your settled Kalshi trades are sent for the Trading Analysis feature described in section 4; your credentials are not.</li>
     <li><strong>Subscription status</strong> — handled by RevenueCat under an anonymous identifier. Apple processes the payment; we never see your card details, name, or Apple ID.</li>
   </ul>
 
@@ -45,10 +45,15 @@
   <p>Three features call a third-party AI provider. Every one of those calls is made by our servers, never by your device, and never with your credentials.</p>
   <ul>
     <li><strong>Market Brief</strong> — written twice a day from public market data. It is identical for every user and contains nothing about you.</li>
-    <li><strong>Trading Analysis</strong> — we send your wallet address together with metrics we derive from your public Polymarket activity, such as win rate, average holding period, and sector concentration. Nothing else about you is included.</li>
+    <li><strong>Trading Analysis</strong> — the one feature that is about you. It covers both exchanges.
+      <ul>
+        <li><em>Polymarket:</em> we send your wallet address, and our servers read your public on-chain activity from it.</li>
+        <li><em>Kalshi:</em> your portfolio there is not public, so our servers cannot read it. Instead your device sends the settled trades it has already worked out — market title, what you paid, what you received, the resulting profit or loss, your average entry price, and the date. Nothing about your open positions is sent.</li>
+      </ul>
+      Your Kalshi API credentials are never sent. They stay on your device, and it is your device that talks to Kalshi. If you have connected Kalshi but no wallet, your analysis is stored under a one-way hash of your Kalshi key identifier so it can be saved and read back; the identifier itself never leaves your device and cannot be recovered from the hash.</li>
     <li><strong>Market Deep Dive</strong> — we send public information about the market you tapped, plus public web search results. It contains nothing about you or your positions.</li>
   </ul>
-  <p>Your Kalshi portfolio is never sent for AI analysis. Our AI provider processes these requests in real time and does not use them to train its models.</p>
+  <p>Our AI provider processes these requests in real time and does not use them to train its models.</p>
 
   <h2>5. Data Security</h2>
   <ul>
@@ -72,7 +77,7 @@
 
   <h2>7. Data Retention and Deletion</h2>
   <p><strong>On your device:</strong> your wallet address, your Kalshi credentials, and cached analyses are removed when you disconnect the account in Settings, and when you delete the app.</p>
-  <p><strong>On our servers:</strong> AI analyses are stored against your wallet address and the date they were produced, so the same analysis is never generated twice, alongside a daily count of how many analyses that wallet has requested. Shared market briefs and market deep dives contain no user data. We keep these records until you ask us to remove them. To have every record associated with your wallet address deleted, email <a href="mailto:virgil@pier94talent.com">virgil@pier94talent.com</a>.</p>
+  <p><strong>On our servers:</strong> AI analyses are stored against your wallet address — or, if you have connected only Kalshi, a one-way hash of your Kalshi key identifier — and the date they were produced, so the same analysis is never generated twice, alongside a daily count of how many analyses that account has requested. Shared market briefs and market deep dives contain no user data. We keep these records until you ask us to remove them. To have every record associated with your wallet address deleted, email <a href="mailto:virgil@pier94talent.com">virgil@pier94talent.com</a>.</p>
 
   <h2>8. Your Rights</h2>
   <p>Depending on your jurisdiction, you may have the right to access, correct, delete, or port your personal data, to object to its processing, and to withdraw consent. To exercise any of these rights, email <a href="mailto:virgil@pier94talent.com">virgil@pier94talent.com</a>. We will respond within 30 days. EU and UK residents may also lodge a complaint with their local data protection authority. California residents have the same rights under the CCPA, plus the right to non-discrimination for exercising them; we do not sell personal information.</p>
