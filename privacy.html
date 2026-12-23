@@ -27,6 +27,7 @@
     <li><strong>Polymarket wallet address</strong> &mdash; the public address you choose to enter. It is stored on your device, and sent to our servers so we can look up your public on-chain activity and apply the daily limits on AI features.</li>
     <li><strong>Kalshi API credentials</strong> &mdash; the key ID and RSA private key Kalshi issues to you. These are stored only on your device and are never sent to our servers. Your device signs each request itself and talks to Kalshi directly. Records of your settled Kalshi trades are sent for the Trading Analysis feature described in section 4; your credentials are not.</li>
     <li><strong>Subscription status</strong> &mdash; handled by RevenueCat, under your account id, so a subscription is recognised on any device you sign in on. Apple processes the payment; we never see your card details.</li>
+    <li><strong>Setup steps</strong> &mdash; which of the app's first screens you reach: the introduction, the choice of exchanges, and the subscription screen, including whether a sign-in or purchase was completed or cancelled. Each is recorded with the app version and a random id created on your device. That id is not your account, your Apple ID or a device identifier, and we do not link it to any of them. Stored by Supabase and used only to count how many people reach each step.</li>
   </ul>
 
   <h2>2. What We Do Not Collect</h2>
@@ -35,7 +36,7 @@
     <li>Your real email address, unless you chose to share it with Apple instead of using a private relay</li>
     <li><strong>A password</strong> &mdash; Sign in with Apple is the only sign-in method, so there is never one to receive or store</li>
     <li>Payment details of any kind</li>
-    <li><strong>Usage analytics</strong> &mdash; the app contains no analytics or tracking SDK</li>
+    <li><strong>Third-party analytics or advertising SDKs</strong> &mdash; the app contains none. The setup steps described in section 1 are recorded by our own servers and are not shared</li>
     <li><strong>Push notification tokens</strong> &mdash; the app does not send push notifications</li>
     <li>Advertising identifiers, device model, or OS version</li>
     <li>Precise location, contacts, photos, or anything else on your device</li>
@@ -47,6 +48,7 @@
     <li>Calculate P&amp;L, win rate, and edge metrics</li>
     <li>Generate the AI insights described in section 4</li>
     <li>Apply the daily limits on AI features, so one account cannot exhaust the allowance</li>
+    <li>Count how many people reach each setup step, so we can improve those screens</li>
   </ul>
   <p>WE WILL NEVER:</p>
   <ul>
@@ -94,7 +96,7 @@
 
   <h2>7. Data Retention and Deletion</h2>
   <p>On your device: your wallet address, your Kalshi credentials, and cached analyses are removed when you disconnect the account in Settings, and when you delete the app. Signing out removes your session.</p>
-  <p>On our servers: AI analyses are stored against your wallet address — or, if you have connected only Kalshi, a one-way hash of your Kalshi key identifier — and the date they were produced, so the same analysis is never generated twice, alongside a daily count of how many analyses that account has requested. Shared market briefs and market deep dives contain no user data. We keep these records until you ask us to remove them.</p>
+  <p>On our servers: AI analyses are stored against your wallet address — or, if you have connected only Kalshi, a one-way hash of your Kalshi key identifier — and the date they were produced, so the same analysis is never generated twice, alongside a daily count of how many analyses that account has requested. Shared market briefs and market deep dives contain no user data. We keep these records until you ask us to remove them. Setup-step records are kept under a random id rather than your account, so they hold nothing that identifies you and are not affected by deleting your account.</p>
   <p>Deleting your account: Settings → Account → Delete Account. This permanently removes your account, the identifier and email address Apple gave us, your connected wallets, your portfolio snapshots and the analyses generated for your wallet. It does not cancel a subscription — Apple manages those, and you should cancel there first if you want billing to stop. If you would rather email, write to <a href="mailto:virgil@pier94talent.com">virgil@pier94talent.com</a> and we will remove every record associated with your account.</p>
 
   <h2>8. Your Rights</h2>
